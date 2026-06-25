@@ -2,11 +2,74 @@
 <html>
 <head>
 <title>Promo Searcher</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body{
+font-family:Arial;
+padding:20px;
+background:#f5f5f5;
+}
+
+input{
+width:100%;
+padding:12px;
+font-size:16px;
+margin-bottom:15px;
+}
+
+.card{
+background:white;
+padding:15px;
+margin-bottom:10px;
+border-radius:10px;
+}
+</style>
+
 </head>
+
 <body>
 
-<h1>Promo Searcher</h1>
-<p>Website promo pertama saya.</p>
+<h1>🔍 Promo Searcher</h1>
+
+<input type="text" id="search" placeholder="Cari promo...">
+
+<div class="card">
+<h3>Cardinal Formal</h3>
+<p>Diskon 30%</p>
+</div>
+
+<div class="card">
+<h3>Nevada</h3>
+<p>Cashback Rp100.000</p>
+</div>
+
+<div class="card">
+<h3>Watchout</h3>
+<p>Beli 2 Gratis 1</p>
+</div>
+
+<script>
+const search=document.getElementById("search");
+
+search.addEventListener("keyup",function(){
+
+let keyword=this.value.toLowerCase();
+
+let cards=document.querySelectorAll(".card");
+
+cards.forEach(function(card){
+
+if(card.innerText.toLowerCase().includes(keyword)){
+card.style.display="block";
+}else{
+card.style.display="none";
+}
+
+});
+
+});
+</script>
 
 </body>
 </html>
